@@ -308,6 +308,20 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
 .group-head strong { font-size: 11px; letter-spacing: .04em; color: var(--green-dark); }
 .group-head button { min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--green-dark); font-size: 10px; font-weight: 750; }
 
+/* Hạn mức hằng ngày */
+.daily-big { margin: 4px 0 2px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--green-dark); }
+.daily-big.over { color: var(--red); }
+.daily-sub { margin: 0 0 10px; font-size: 10.5px; color: var(--muted); }
+.daily-strip { display: flex; gap: 6px; margin: 12px 0 8px; }
+.daily-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: var(--muted); }
+.daily-bar-track { display: flex; align-items: flex-end; width: 100%; height: 40px; border-radius: 6px; background: #edf1ed; overflow: hidden; }
+.daily-bar { width: 100%; min-height: 2px; background: #7fa489; border-radius: 6px 6px 0 0; }
+.daily-bar.over { background: #bc6756; }
+.daily-note { margin: 4px 0 0; font-size: 10px; line-height: 1.5; color: var(--muted); }
+.daily-card .button-secondary { margin-top: 6px; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 11px; line-height: 1.5; color: var(--ink); }
+.check-row input { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+
 </style>
   <title>Sổ Chi — Quản lý chi tiêu</title>
 </head>
@@ -373,6 +387,10 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
             </div>
 
             <aside class="side-column">
+              <section class="card daily-card" aria-labelledby="dailyTitle">
+                <div class="card-heading"><div><div class="eyebrow">HẠN MỨC HẰNG NGÀY</div><h2 id="dailyTitle">Hôm nay</h2></div><button class="tiny-arrow" id="editDailyButton" aria-label="Chỉnh hạn mức hằng ngày">✎</button></div>
+                <div id="dailyBody"></div>
+              </section>
               <section class="card reminder-card" aria-labelledby="reminderTitle">
                 <div class="card-heading"><div><div class="eyebrow">NHẮC THU TIỀN</div><h2 id="reminderTitle">Học sinh cần thu</h2></div><button class="tiny-arrow" data-go-view="students" aria-label="Mở danh sách học sinh">→</button></div>
                 <div class="insight-list" id="reminderPreview"></div>
@@ -429,6 +447,15 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
       <div class="form-two"><label class="field-label">Danh mục<select class="input-control" id="transactionCategory" required></select></label><label class="field-label">Ngày<input class="input-control" id="transactionDate" type="date" required></label></div>
       <label class="field-label">Ghi chú<input class="input-control" id="transactionNote" type="text" maxlength="100" placeholder="Mô tả ngắn (không bắt buộc)"></label>
       <div class="modal-actions"><button type="button" class="button-secondary" id="cancelTransaction">Hủy</button><button type="submit" class="button-primary">Lưu giao dịch</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dailyDialog" aria-labelledby="dailyDialogTitle">
+    <form id="dailyForm" class="modal-form">
+      <div class="modal-head"><div><p class="eyebrow">CHI TIÊU HẰNG NGÀY</p><h2 id="dailyDialogTitle">Hạn mức hằng ngày</h2></div><button type="button" class="modal-close" id="closeDaily" aria-label="Đóng">×</button></div>
+      <label class="field-label">Số tiền được chi mỗi ngày (VND)<input class="input-control" id="dailyLimit" type="number" min="1" step="1000" inputmode="numeric" required placeholder="200000"></label>
+      <label class="check-row"><input type="checkbox" id="dailyRollover"><span>Tự điều chỉnh: phần còn dư của những ngày trước (trong tháng) được cộng vào hôm nay, phần chi vượt thì bị trừ đi.</span></label>
+      <div class="modal-actions"><button type="button" class="button-secondary" id="dailyClear">Bỏ hạn mức</button><button type="submit" class="button-primary">Lưu hạn mức</button></div>
     </form>
   </dialog>
 
@@ -627,7 +654,67 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
       .sort((a, b) => (a.state === b.state ? 0 : a.state === 'due' ? -1 : 1) || String(a.student.name).localeCompare(String(b.student.name)));
   }
 
-  return { summarizeMonth, categoryTotals, budgetStatus, buildInsights, studentProgress, collectionSummary, upcomingReminders };
+  // ---- Hạn mức chi tiêu hằng ngày ----
+  function addDays(date, n) {
+    const [y, m, d] = date.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+  }
+  function monthDays(month) {
+    const [year, number] = String(month).split('-').map(Number);
+    return new Date(year, number, 0).getDate();
+  }
+  function expensesByDay(transactions, month) {
+    const byDay = {};
+    for (const t of transactions || []) {
+      if (t.type !== 'expense' || typeof t.date !== 'string' || t.date.slice(0, 7) !== month) continue;
+      const amount = numericAmount(t.amount);
+      if (amount) byDay[t.date] = (byDay[t.date] || 0) + amount;
+    }
+    return byDay;
+  }
+  // settings: { limit, rollover, since }. Nếu rollover: phần dư/vượt của các ngày trước (từ `since`, trong cùng tháng) được cộng/trừ vào hôm nay.
+  function dailyAllowance(transactions, today, settings) {
+    const limit = numericAmount(settings && settings.limit);
+    if (!limit) return { state: 'unset', limit: 0 };
+    const byDay = expensesByDay(transactions, today.slice(0, 7));
+    const spent = byDay[today] || 0;
+    const monthStart = today.slice(0, 7) + '-01';
+    const since = settings.since && settings.since > monthStart ? settings.since : monthStart;
+    let carry = 0;
+    let pastDaysOver = 0;
+    for (let day = since; day < today; day = addDays(day, 1)) {
+      const daySpent = byDay[day] || 0;
+      carry += limit - daySpent;
+      if (daySpent > limit) pastDaysOver += 1;
+    }
+    const rollover = Boolean(settings.rollover);
+    const effective = rollover ? Math.max(0, limit + carry) : limit;
+    const percent = effective > 0 ? Math.round(spent / effective * 100) : 100;
+    const state = spent > effective ? 'over' : percent >= 80 ? 'warning' : 'ok';
+    return { state, limit, rollover, carry: rollover ? carry : 0, effective, spent, percent, pastDaysOver,
+      remaining: Math.max(effective - spent, 0), overBy: Math.max(spent - effective, 0) };
+  }
+  function recentDays(transactions, today, count) {
+    const days = [];
+    for (let i = count - 1; i >= 0; i -= 1) {
+      const date = addDays(today, -i);
+      days.push({ date, spent: expensesByDay(transactions, date.slice(0, 7))[date] || 0 });
+    }
+    return days;
+  }
+  function monthProjection(transactions, today, limitValue) {
+    const month = today.slice(0, 7);
+    const elapsed = Number(today.slice(8, 10));
+    const daysLeft = monthDays(month) - elapsed;
+    const sum = summarizeMonth(transactions, month);
+    const avgDaily = sum.expense / elapsed;
+    const limit = numericAmount(limitValue);
+    return { elapsed, daysLeft, avgDaily: Math.round(avgDaily), projectedExpense: Math.round(sum.expense + avgDaily * daysLeft),
+      projectedNet: Math.round(sum.net - avgDaily * daysLeft), atLimitExpense: limit ? sum.expense + limit * daysLeft : 0 };
+  }
+
+  return { summarizeMonth, categoryTotals, budgetStatus, buildInsights, studentProgress, collectionSummary, upcomingReminders,
+    dailyAllowance, recentDays, monthProjection };
 });
 
 </script>
@@ -643,7 +730,7 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const STORAGE = { transactions: 'sochi.transactions.v1', budgets: 'sochi.budgets.v1', students: 'sochi.students.v2', notified: 'sochi.notified.v1' };
+  const STORAGE = { transactions: 'sochi.transactions.v1', budgets: 'sochi.budgets.v1', students: 'sochi.students.v2', settings: 'sochi.settings.v1', notified: 'sochi.notified.v1' };
   const EXPENSE_CATEGORIES = ['Ăn uống', 'Nhà ở', 'Đi lại', 'Mua sắm', 'Học tập', 'Y tế', 'Giải trí', 'Khác'];
   const INCOME_CATEGORIES = ['Học phí', 'Lương', 'Thưởng', 'Bán hàng', 'Đầu tư', 'Khác'];
   const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
@@ -669,6 +756,8 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
   let students = readStore(STORAGE.students, []);
   if (!Array.isArray(students)) students = [];
   students = students.filter(isValidStudent).map(normalizeStudent);
+  let settings = readStore(STORAGE.settings, {});
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings) || !(Number(settings.limit) > 0)) settings = {};
   let editingStudentId = null;
   let selectedMonth = getMonth(new Date());
   let searchTerm = '';
@@ -869,6 +958,7 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
     renderInsights();
     renderStudents();
     renderReminders();
+    renderDaily();
   }
 
   function setView(name, title) {
@@ -904,6 +994,43 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
   }
   function closeTransactionDialog() { $('#transactionDialog').close(); editingId = null; }
   function makeId() { return globalThis.crypto?.randomUUID ? crypto.randomUUID() : `tx-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+
+  // ---- Hạn mức chi tiêu hằng ngày ----
+  function renderDaily() {
+    const root = $('#dailyBody'); root.replaceChildren();
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const a = Core.dailyAllowance(transactions, currentDay, settings);
+    if (a.state === 'unset') {
+      root.append(el('p', 'daily-sub', 'Đặt số tiền tối đa bạn muốn chi mỗi ngày. App sẽ cho biết hôm nay còn được chi bao nhiêu.'));
+      const b = el('button', 'button-secondary', 'Đặt hạn mức hằng ngày'); b.type = 'button'; b.dataset.openDaily = '1'; root.append(b);
+      return;
+    }
+    root.append(el('div', `daily-big${a.state === 'over' ? ' over' : ''}`, a.state === 'over' ? `Vượt ${money(a.overBy)}` : `Còn ${money(a.remaining)}`));
+    root.append(el('p', 'daily-sub', `Hôm nay đã chi ${money(a.spent)} / ${money(a.effective)}${a.rollover && a.carry ? ` (đã điều chỉnh ${a.carry > 0 ? '+' : '−'}${money(Math.abs(a.carry))} từ các ngày trước)` : ''}`));
+    const track = el('div', 'progress-track'); const fill = el('div', `progress-fill${a.state === 'warning' ? ' warning' : a.state === 'over' ? ' over' : ''}`);
+    fill.style.width = `${Math.min(100, a.percent)}%`; track.append(fill); root.append(track);
+    const days = Core.recentDays(transactions, currentDay, 7);
+    const top = Math.max(a.limit, ...days.map(d => d.spent), 1);
+    const strip = el('div', 'daily-strip');
+    days.forEach(d => {
+      const col = el('div', 'daily-day'); const bt = el('div', 'daily-bar-track');
+      const bar = el('div', `daily-bar${d.spent > a.limit ? ' over' : ''}`); bar.style.height = `${Math.round(d.spent / top * 100)}%`;
+      bt.title = `${dateText(d.date)}: ${money(d.spent)}`; bt.append(bar); col.append(bt, el('span', '', d.date.slice(8)));
+      strip.append(col);
+    });
+    root.append(strip);
+    const p = Core.monthProjection(transactions, currentDay, a.limit);
+    root.append(el('p', 'daily-note', `Giữ đúng hạn mức: cuối tháng chi khoảng ${money(p.atLimitExpense)}. Theo tốc độ hiện tại: khoảng ${money(p.projectedExpense)}, số dư dự báo ${money(p.projectedNet)}.`));
+    if (a.pastDaysOver) root.append(el('p', 'daily-note', `Tháng này bạn đã vượt hạn mức ${a.pastDaysOver} ngày.`));
+    const edit = el('button', 'button-secondary', 'Chỉnh hạn mức'); edit.type = 'button'; edit.dataset.openDaily = '1'; root.append(edit);
+  }
+  function openDaily() {
+    $('#dailyLimit').value = settings.limit || '';
+    $('#dailyRollover').checked = Boolean(settings.rollover);
+    $('#dailyClear').hidden = !settings.limit;
+    $('#dailyDialog').showModal();
+    setTimeout(() => $('#dailyLimit').focus(), 50);
+  }
 
   // ---- Thu học phí theo buổi ----
   function isValidStudent(item) {
@@ -1044,7 +1171,7 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
     showToast('Đã tải tệp CSV giao dịch.');
   }
   function backupJSON() {
-    const data = { app: 'SoChi', version: 3, exportedAt: new Date().toISOString(), transactions, budgets, students };
+    const data = { app: 'SoChi', version: 3, exportedAt: new Date().toISOString(), transactions, budgets, students, settings };
     downloadFile(`so-chi-sao-luu-${currentDay}.json`, JSON.stringify(data, null, 2), 'application/json');
     showToast('Đã tải bản sao lưu JSON.');
   }
@@ -1124,10 +1251,27 @@ h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height
       if (!window.confirm(`Khôi phục ${restored.length} giao dịch và ngân sách từ bản sao lưu? Dữ liệu hiện tại sẽ được thay thế.`)) return;
       transactions = restored; budgets = data.budgets;
       students = Array.isArray(data.students) ? data.students.filter(isValidStudent).map(normalizeStudent) : [];
+      settings = data.settings && Number(data.settings.limit) > 0 ? data.settings : {};
+      writeStore(STORAGE.settings, settings);
       writeStore(STORAGE.budgets, budgets); saveAll(); renderAll(); showToast('Đã khôi phục dữ liệu.');
     } catch {
       showToast('Tệp sao lưu không hợp lệ hoặc bị lỗi.');
     } finally { event.target.value = ''; }
+  });
+
+  // Hạn mức hằng ngày
+  $('#editDailyButton').addEventListener('click', openDaily);
+  $('#dailyBody').addEventListener('click', event => { if (event.target.closest('[data-open-daily]')) openDaily(); });
+  $('#closeDaily').addEventListener('click', () => $('#dailyDialog').close());
+  $('#dailyClear').addEventListener('click', () => {
+    settings = {}; writeStore(STORAGE.settings, settings); $('#dailyDialog').close(); renderAll(); showToast('Đã bỏ hạn mức hằng ngày.');
+  });
+  $('#dailyForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const limit = Math.round(Number($('#dailyLimit').value));
+    if (!(limit > 0)) { showToast('Hãy nhập số tiền lớn hơn 0.'); return; }
+    settings = { limit, rollover: $('#dailyRollover').checked, since: currentDay };
+    writeStore(STORAGE.settings, settings); $('#dailyDialog').close(); renderAll(); showToast('Đã lưu hạn mức hằng ngày.');
   });
 
   // Học sinh và thu học phí
