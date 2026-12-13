@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="Quản lý thu chi cá nhân, ngân sách và xu hướng chi tiêu — dữ liệu lưu trên thiết bị của bạn.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sổ Chi">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlPhu5UgQ2hpIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIgZmlsbD0iIzI0NGMzNyIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTU4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMmVhZDgiIHN0cm9rZS1vcGFjaXR5PSIuMjgiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMTU3IDMyMmw3MC02NyA1NyA0MiA4OS0xMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YyZWFkOCIgc3Ryb2tlLXdpZHRoPSIyNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTU3IiBjeT0iMzIyIiByPSIxNSIgZmlsbD0iI2YyZWFkOCIvPgogIDxjaXJjbGUgY3g9IjIyNyIgY3k9IjI1NSIgcj0iMTUiIGZpbGw9IiNmMmVhZDgiLz4KICA8Y2lyY2xlIGN4PSIyODQiIGN5PSIyOTciIHI9IjE1IiBmaWxsPSIjZjJlYWQ4Ii8+CiAgPGNpcmNsZSBjeD0iMzczIiBjeT0iMTkyIiByPSIxNSIgZmlsbD0iI2YyZWFkOCIvPgogIDxwYXRoIGQ9Ik0zMTQgMTkyaDU5djU5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNWQwYjciIHN0cm9rZS13aWR0aD0iMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <style>
+:root {
+  --bg: #f4f6f1;
+  --surface: #ffffff;
+  --surface-muted: #f8faf7;
+  --ink: #1c2922;
+  --muted: #758078;
+  --muted-2: #99a29c;
+  --line: #e3e9e3;
+  --green: #326d4e;
+  --green-dark: #244c37;
+  --green-soft: #e8f1e9;
+  --red: #a84b3c;
+  --red-soft: #f8ece9;
+  --gold: #9a7130;
+  --gold-soft: #f7f0df;
+  --blue: #536982;
+  --blue-soft: #edf1f6;
+  --shadow: 0 8px 26px rgba(30, 49, 37, .045);
+  --radius: 15px;
+  --font: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(50,109,78,.24); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 238px minmax(0,1fr); }
+.sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 24px 15px 16px; background: #fbfcfa; border-right: 1px solid var(--line); z-index: 30; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 3px 8px 30px; color: var(--ink); text-decoration: none; }
+.brand-icon { display: block; width: 40px; height: 40px; color: var(--green-dark); flex: 0 0 auto; }
+.brand-icon svg { width: 100%; height: 100%; }
+.brand strong { display: block; font-size: 13px; letter-spacing: .11em; font-weight: 850; }
+.brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+.nav-caption { margin: 0 11px 9px; color: #9aa49d; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.nav-list { display: grid; gap: 4px; }
+.nav-item { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 11px; padding: 0 11px; border: 0; border-radius: 10px; color: #66736b; background: transparent; text-align: left; font-size: 12px; font-weight: 650; transition: background .16s ease, color .16s ease; }
+.nav-item:hover { color: var(--green-dark); background: #f1f5f1; }
+.nav-item.active { color: var(--green-dark); background: var(--green-soft); }
+.nav-icon { width: 19px; height: 19px; display: grid; place-items: center; flex: 0 0 auto; }
+.nav-icon svg { width: 18px; height: 18px; }
+.sidebar-spacer { flex: 1; }
+.privacy-card { display: flex; gap: 9px; padding: 12px 11px; border: 1px solid #e1eae1; border-radius: 12px; background: #f2f7f1; }
+.privacy-dot { width: 8px; height: 8px; margin-top: 4px; border-radius: 50%; flex: 0 0 auto; background: #5d9a6e; box-shadow: 0 0 0 4px rgba(93,154,110,.12); }
+.privacy-card strong { display: block; font-size: 11px; }
+.privacy-card p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.sidebar-foot { margin: 16px 7px 0; color: #9aa49d; font-size: 9px; font-weight: 750; letter-spacing: .09em; }
+.sidebar-foot span { padding: 0 3px; color: #b6beb8; }
+.main-area { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 15; min-height: 68px; display: flex; align-items: center; gap: 15px; padding: 0 30px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+.topbar-title { display: grid; gap: 1px; }
+.topbar-title span { color: #98a29c; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.topbar-title strong { font-size: 13px; font-weight: 750; }
+.topbar-spacer { flex: 1; }
+.searchbox { width: min(275px, 28vw); min-height: 39px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; color: #89958d; background: #fff; }
+.searchbox svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.searchbox input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; }
+.searchbox input::placeholder { color: #a2aaa5; }
+.button-primary, .button-secondary, .icon-button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid transparent; border-radius: 9px; font-size: 11px; font-weight: 750; text-decoration: none; transition: background .15s ease, transform .15s ease, border-color .15s ease; }
+.button-primary { color: #fff; border-color: var(--green-dark); background: var(--green-dark); }
+.button-primary:hover { background: #193f2b; transform: translateY(-1px); }
+.button-secondary { color: #3b4b40; border-color: var(--line); background: #fff; }
+.button-secondary:hover { border-color: #ccd8ce; background: #f7faf6; }
+.button-primary:disabled { opacity: .5; cursor: not-allowed; }
+.top-add { min-height: 39px; padding: 0 13px; white-space: nowrap; }
+.plus { font-size: 17px; line-height: 1; font-weight: 400; }
+.icon-button { width: 40px; padding: 0; border-color: var(--line); color: var(--green-dark); background: #fff; }
+.icon-button svg { width: 17px; height: 17px; }
+.mobile-menu { display: none; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; }
+.mobile-menu svg { width: 18px; height: 18px; }
+.content-wrap { max-width: 1480px; margin: 0 auto; padding: 29px 30px 44px; }
+.view { display: none; }
+.view.active { display: block; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
+.compact-heading { align-items: flex-end; }
+.eyebrow { margin: 0 0 5px; color: var(--green); font-size: 9px; font-weight: 850; letter-spacing: .14em; }
+h1 { margin: 0; font-size: clamp(25px, 3vw, 33px); font-weight: 740; line-height: 1.18; letter-spacing: -.045em; }
+.page-subtitle { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+.month-switcher { min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.month-switcher strong { min-width: 112px; color: #33443a; text-align: center; text-transform: capitalize; font-size: 11px; font-weight: 750; }
+.month-arrow { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 7px; color: #637168; background: transparent; font-size: 20px; line-height: 1; }
+.month-arrow:hover { color: var(--green-dark); background: var(--green-soft); }
+.small-switcher { min-height: 38px; }
+.small-switcher strong { min-width: 104px; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 11px; margin-bottom: 16px; }
+.summary-card { min-width: 0; min-height: 124px; padding: 16px 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); }
+.summary-card.net-card { color: #eff7f0; border-color: var(--green-dark); background: var(--green-dark); }
+.summary-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 9px; font-weight: 850; letter-spacing: .11em; }
+.net-card .summary-top { color: #c5d8ca; }
+.summary-symbol { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; color: var(--green); background: var(--green-soft); font-size: 16px; letter-spacing: 0; }
+.summary-symbol.green { color: var(--green); background: var(--green-soft); }
+.summary-symbol.red { color: var(--red); background: var(--red-soft); }
+.summary-symbol.gold { color: var(--gold); background: var(--gold-soft); }
+.net-card .summary-symbol { color: #e5efe5; background: rgba(255,255,255,.12); }
+.summary-card > strong { display: block; overflow: hidden; margin-top: 10px; font-size: clamp(18px, 2vw, 24px); line-height: 1.15; letter-spacing: -.045em; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.summary-card small { display: block; overflow: hidden; margin-top: 6px; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.net-card small { color: #c5d8ca; }
+.net-card.negative { background: #70453d; border-color: #70453d; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0,1.48fr) minmax(300px,.83fr); align-items: start; gap: 15px; }
+.main-column, .side-column { display: grid; gap: 15px; min-width: 0; }
+.card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.card-heading h2 { margin: 0; font-size: 14px; line-height: 1.3; letter-spacing: -.02em; }
+.card-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.card-heading .eyebrow { margin-bottom: 4px; font-size: 8px; }
+.legend { display: flex; gap: 12px; padding-top: 3px; color: var(--muted); font-size: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; }
+.legend-income { background: #8cac92; }
+.legend-expense { background: #d9a179; }
+.chart-wrap { position: relative; min-height: 182px; padding: 2px 2px 0; }
+.chart-gridlines { position: absolute; inset: 3px 0 25px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.chart-gridlines i { display: block; border-top: 1px dashed #edf0ed; }
+.chart-columns { position: relative; z-index: 1; height: 180px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 13px; align-items: end; }
+.chart-month { min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; }
+.chart-bars { width: 100%; height: 145px; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.chart-bar { width: min(22px, 35%); min-height: 2px; border-radius: 5px 5px 2px 2px; transition: height .25s ease; }
+.chart-bar.income { background: #91af98; }
+.chart-bar.expense { background: #d9a179; }
+.chart-month.active .month-name { color: var(--green-dark); font-weight: 800; }
+.month-name { color: #89948d; font-size: 9px; text-transform: capitalize; }
+.chart-empty { position: absolute; inset: 30px 0 28px; display: grid; place-items: center; color: #929c95; font-size: 11px; text-align: center; background: rgba(255,255,255,.65); }
+.text-button { padding: 4px 0; border: 0; color: var(--green); background: transparent; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.text-button:hover { text-decoration: underline; }
+.text-button span { padding-left: 3px; }
+.tiny-arrow { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--green); background: #fff; font-size: 16px; }
+.tiny-arrow:hover { background: var(--green-soft); }
+.transaction-list { display: grid; }
+.transaction-row { min-width: 0; display: grid; grid-template-columns: 37px minmax(0,1fr) auto auto; align-items: center; gap: 10px; padding: 11px 1px; border-top: 1px solid #edf0ed; }
+.transaction-row:first-child { border-top: 0; }
+.tx-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: #546b58; background: var(--green-soft); font-size: 10px; font-weight: 800; }
+.tx-mark.income { color: var(--green); background: #e7f1e8; }
+.tx-mark.expense { color: #925f44; background: #f7eee8; }
+.tx-main { min-width: 0; }
+.tx-title { display: block; overflow: hidden; color: #29382e; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.tx-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+.tx-amount { text-align: right; color: #9a5141; font-size: 11px; font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tx-amount.income { color: var(--green); }
+.tx-actions { display: flex; gap: 3px; }
+.tx-actions button { min-width: 30px; min-height: 30px; padding: 0 6px; border: 0; border-radius: 7px; color: #88938c; background: transparent; font-size: 9px; }
+.tx-actions button:hover { color: var(--green-dark); background: #f2f6f2; }
+.empty-block { padding: 23px 12px; color: var(--muted); text-align: center; }
+.empty-block strong { display: block; margin-top: 8px; color: var(--ink); font-size: 13px; }
+.empty-block p { margin: 5px 0 13px; font-size: 10px; }
+.empty-mark { width: 36px; height: 36px; display: grid; place-items: center; margin: 0 auto; border-radius: 12px; color: var(--green); background: var(--green-soft); font-size: 19px; }
+.insights-card { background: #fcfdfb; }
+.soft-note { margin: -5px 0 12px; color: #929c95; font-size: 9px; line-height: 1.5; }
+.insight-list { display: grid; gap: 8px; }
+.insight-item { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 9px; padding: 10px; border: 1px solid #edf0ec; border-radius: 10px; background: #fff; }
+.insight-symbol { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; color: var(--green); background: var(--green-soft); font-size: 12px; font-weight: 800; }
+.insight-item.warning .insight-symbol { color: var(--gold); background: var(--gold-soft); }
+.insight-item.alert .insight-symbol { color: var(--red); background: var(--red-soft); }
+.insight-item strong { display: block; font-size: 10px; line-height: 1.35; }
+.insight-item p { margin: 3px 0 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+.budget-list { display: grid; gap: 13px; }
+.budget-row { display: grid; gap: 6px; }
+.budget-head { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; }
+.budget-head strong { font-weight: 700; }
+.budget-head span { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.progress-track { height: 6px; overflow: hidden; border-radius: 999px; background: #edf1ed; }
+.progress-fill { height: 100%; border-radius: inherit; background: #7fa489; transition: width .2s ease; }
+.progress-fill.warning { background: #c99b4d; }
+.progress-fill.over { background: #bc6756; }
+.empty-inline { padding: 12px; border: 1px dashed #dce5dc; border-radius: 10px; background: #fbfcfa; }
+.empty-inline p { margin: 0 0 6px; color: var(--muted); font-size: 10px; }
+.result-count { color: var(--muted); font-size: 10px; }
+.table-card { padding: 0 18px 12px; }
+.list-toolbar { min-height: 61px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.full-list .transaction-row { padding: 13px 2px; }
+.heading-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.budget-page-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(270px,.7fr); gap: 15px; align-items: start; }
+.budget-editor { padding: 20px; }
+.budget-edit-row { display: grid; grid-template-columns: minmax(0,1fr) 180px; align-items: center; gap: 16px; padding: 12px 1px; border-top: 1px solid #edf0ed; }
+.budget-edit-row label { color: #34433a; font-size: 11px; font-weight: 700; }
+.budget-input-wrap { position: relative; }
+.budget-input-wrap input { width: 100%; min-height: 38px; padding: 0 40px 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; font-size: 11px; text-align: right; }
+.budget-input-wrap span { position: absolute; right: 10px; top: 10px; color: var(--muted); font-size: 10px; pointer-events: none; }
+.budget-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.budget-form-footer span { color: var(--muted); font-size: 10px; }
+.budget-help { padding: 21px; }
+.help-icon { width: 29px; height: 29px; display: grid; place-items: center; margin-bottom: 11px; border-radius: 9px; color: var(--blue); background: var(--blue-soft); font-weight: 800; }
+.budget-help h2 { margin: 0; font-size: 14px; }
+.budget-help p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.budget-help .button-secondary { margin-top: 4px; }
+.analysis-grid { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: 15px; align-items: start; }
+.analysis-numbers { display: grid; gap: 10px; margin-top: 17px; }
+.analysis-numbers div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #edf0ed; }
+.analysis-numbers span { color: var(--muted); font-size: 11px; }
+.analysis-numbers strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+.install-help-modal { max-width: 440px; }
+.modal { width: min(480px, calc(100vw - 28px)); max-height: min(90vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 17px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px rgba(20,36,25,.22); }
+.modal::backdrop { background: rgba(19, 31, 23, .43); backdrop-filter: blur(2px); }
+.modal-form { display: grid; gap: 13px; padding: 22px; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+.modal-head h2 { margin: 0; font-size: 20px; letter-spacing: -.035em; }
+.modal-close { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: #fff; font-size: 20px; line-height: 1; }
+.field-label { display: grid; gap: 6px; color: #49574e; font-size: 10px; font-weight: 750; }
+.input-control { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #dfe6df; border-radius: 9px; color: var(--ink); background: #fff; font-size: 12px; }
+.amount-input { min-height: 50px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.form-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.install-step { margin: 0; color: #536157; font-size: 12px; line-height: 1.65; }
+.install-step strong { color: var(--ink); }
+.full-width { width: 100%; }
+.toast { position: fixed; right: 22px; bottom: 22px; z-index: 100; max-width: min(370px, calc(100vw - 30px)); padding: 12px 15px; border-radius: 10px; color: #fff; background: #243e30; box-shadow: var(--shadow); font-size: 11px; opacity: 0; transform: translateY(7px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.scrim { display: none; }
+.mobile-nav { display: none; }
+@media (max-width: 1120px) {
+  .app-shell { grid-template-columns: 214px minmax(0,1fr); }
+  .sidebar { padding-left: 12px; padding-right: 12px; }
+  .content-wrap { padding-left: 22px; padding-right: 22px; }
+  .topbar { padding-left: 22px; padding-right: 22px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .dashboard-grid { grid-template-columns: minmax(0,1.25fr) minmax(270px,.85fr); }
+}
+@media (max-width: 860px) {
+  .app-shell { display: block; }
+  .sidebar { position: fixed; left: 0; top: 0; width: 270px; max-width: 84vw; transform: translateX(-105%); transition: transform .22s ease; box-shadow: 14px 0 44px rgba(21,36,26,.13); }
+  .sidebar.open { transform: translateX(0); }
+  .scrim.show { display: block; position: fixed; inset: 0; z-index: 25; background: rgba(17,29,21,.3); }
+  .mobile-menu { display: grid; place-items: center; flex: 0 0 auto; }
+  .topbar { min-height: 62px; gap: 10px; padding: 0 16px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .side-column { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  .budget-page-grid, .analysis-grid { grid-template-columns: 1fr; }
+  .content-wrap { padding: 23px 18px 96px; }
+  .mobile-nav { position: fixed; left: 10px; right: 10px; bottom: max(9px, env(safe-area-inset-bottom)); z-index: 18; display: grid; grid-template-columns: repeat(5,1fr); gap: 4px; padding: 6px; border: 1px solid rgba(222,230,222,.95); border-radius: 15px; background: rgba(255,255,255,.96); box-shadow: 0 8px 30px rgba(30,47,35,.12); backdrop-filter: blur(12px); }
+  .mobile-nav-item { min-height: 50px; display: grid; justify-items: center; align-content: center; gap: 1px; border: 0; border-radius: 10px; color: #738078; background: transparent; font-size: 8px; font-weight: 700; }
+  .mobile-nav-item span { font-size: 17px; line-height: 1.1; }
+  .mobile-nav-item.active { color: var(--green-dark); background: var(--green-soft); }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 0 10px; gap: 7px; }
+  .topbar-title span { display: none; }
+  .topbar-title strong { font-size: 12px; }
+  .searchbox { width: 39px; height: 38px; padding: 0 10px; border-color: transparent; background: transparent; }
+  .searchbox input { width: 0; padding: 0; transition: width .15s ease; }
+  .searchbox:focus-within { width: min(170px, 39vw); border-color: var(--line); background: #fff; }
+  .searchbox:focus-within input { width: 100%; }
+  .top-add { min-width: 40px; width: 40px; padding: 0; }
+  .top-add span:last-child { display: none; }
+  .top-add .plus { font-size: 20px; }
+  .content-wrap { padding: 20px 13px 92px; }
+  .page-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .page-heading .month-switcher { align-self: stretch; justify-content: space-between; }
+  .summary-grid { gap: 8px; }
+  .summary-card { min-height: 107px; padding: 13px; }
+  .summary-card > strong { margin-top: 9px; font-size: clamp(16px, 5vw, 21px); }
+  .summary-card small { font-size: 9px; }
+  .card { padding: 15px; }
+  .chart-card { padding-bottom: 13px; }
+  .chart-columns { gap: 7px; }
+  .chart-bars { gap: 3px; }
+  .chart-bar { width: 28%; }
+  .side-column { grid-template-columns: 1fr; }
+  .transaction-row { grid-template-columns: 34px minmax(0,1fr) auto; gap: 8px; }
+  .tx-actions { grid-column: 2 / 4; justify-content: flex-end; margin-top: -4px; }
+  .tx-amount { grid-column: 3; grid-row: 1; }
+  .tx-main { grid-column: 2; grid-row: 1; }
+  .tx-mark { grid-row: 1 / span 2; }
+  .heading-actions { width: 100%; }
+  .heading-actions .button-secondary { flex: 1; min-width: 0; padding: 0 8px; font-size: 9px; }
+  .table-card { padding: 0 13px 10px; }
+  .list-toolbar { min-height: 55px; }
+  .budget-edit-row { grid-template-columns: minmax(0,1fr) 130px; gap: 9px; }
+  .budget-form-footer { align-items: flex-start; flex-direction: column; }
+  .form-two { grid-template-columns: 1fr; }
+  .modal-form { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* iOS Safari phóng to khi ô nhập có chữ < 16px */
+@media (max-width: 900px) {
+  input, select, textarea, .input-control, .amount-input, .searchbox input, .budget-input-wrap input { font-size: 16px; }
+}
+
+/* Thu học phí */
+.status-badge { padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; color: #546b58; background: var(--green-soft); }
+.status-badge.paid { color: var(--green); background: #e7f1e8; }
+.status-badge.due_soon { color: var(--gold); background: var(--gold-soft); }
+.status-badge.overdue { color: var(--red); background: var(--red-soft); }
+.tx-actions .collect-btn { padding: 0 10px; color: #fff; background: var(--green-dark); font-weight: 750; }
+.tx-actions .collect-btn:hover { color: #fff; background: #193f2b; }
+.tx-actions .collect-btn.undo { color: var(--green-dark); background: #eef3ee; }
+.reminder-card .insight-list:empty::before { content: 'Chưa có khoản cần thu trong những ngày tới.'; color: var(--muted); font-size: 10px; }
+#view-students .soft-note { margin-top: 12px; }
+@media (max-width: 900px) { .mobile-nav-item { font-size: 8px; } }
+
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 2px 4px; border-top: 1px solid #edf0ed; }
+.group-head:first-child { border-top: 0; padding-top: 2px; }
+.group-head strong { font-size: 11px; letter-spacing: .04em; color: var(--green-dark); }
+.group-head button { min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--green-dark); font-size: 10px; font-weight: 750; }
+
+</style>
+  <title>Sổ Chi — Quản lý chi tiêu</title>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <a class="brand" href="#tong-quan" aria-label="Sổ Chi, về tổng quan">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/><circle cx="20" cy="20" r="10.5" stroke="#F2EAD8" stroke-width="2.4"/><path d="M23.8 15.8a5.2 5.2 0 1 0 0 8.4M16 20h8" stroke="#F2EAD8" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span><strong>SỔ CHI</strong><small>Tài chính cá nhân</small></span>
+      </a>
+      <div class="nav-caption">QUẢN LÝ</div>
+      <nav class="nav-list" aria-label="Các mục quản lý">
+        <button class="nav-item active" data-view="overview" data-title="Tổng quan" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Tổng quan</button>
+        <button class="nav-item" data-view="transactions" data-title="Giao dịch"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h13M5 7l3-3M5 7l3 3M19 17H6m13 0-3-3m3 3-3 3"/></svg></span>Giao dịch</button>
+        <button class="nav-item" data-view="students" data-title="Học sinh"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg></span>Học sinh</button>
+        <button class="nav-item" data-view="budgets" data-title="Ngân sách"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span>Ngân sách</button>
+        <button class="nav-item" data-view="insights" data-title="Phân tích"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6"/><circle cx="19" cy="7" r="1"/></svg></span>Phân tích</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-card">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <div><strong>Dữ liệu riêng tư</strong><p>Lưu ngay trên thiết bị này. Không kết nối ngân hàng.</p></div>
+      </div>
+      <div class="sidebar-foot">SỔ CHI <span>·</span> BẢN DÙNG CÁ NHÂN</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Mở điều hướng" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="topbar-title"><span>QUẢN LÝ TÀI CHÍNH</span><strong id="crumbTitle">Tổng quan</strong></div>
+        <div class="topbar-spacer"></div>
+        <label class="searchbox" aria-label="Tìm giao dịch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Tìm giao dịch..." autocomplete="off"></label>
+        <button class="icon-button install-button" id="installButton" hidden aria-label="Cài ứng dụng" title="Cài ứng dụng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button>
+        <button class="button-primary top-add" id="newTransactionButton"><span class="plus">+</span><span>Thêm giao dịch</span></button>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="todayLabel">TỔNG QUAN THÁNG</p><h1 id="overviewTitle">Tài chính của bạn</h1><p class="page-subtitle">Nắm rõ dòng tiền để chủ động hơn với từng khoản chi.</p></div>
+            <div class="month-switcher" aria-label="Chọn tháng"><button class="month-arrow" id="prevMonth" aria-label="Tháng trước">‹</button><strong id="monthLabel">Tháng này</strong><button class="month-arrow" id="nextMonth" aria-label="Tháng sau">›</button></div>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card net-card"><div class="summary-top"><span>DÒNG TIỀN RÒNG</span><span class="summary-symbol">↗</span></div><strong id="netValue">0 ₫</strong><small>Thu nhập trừ chi tiêu trong tháng</small></article>
+            <article class="summary-card"><div class="summary-top"><span>TIỀN VÀO</span><span class="summary-symbol green">＋</span></div><strong id="incomeValue">0 ₫</strong><small>Tổng khoản thu trong tháng</small></article>
+            <article class="summary-card"><div class="summary-top"><span>TIỀN RA</span><span class="summary-symbol red">−</span></div><strong id="expenseValue">0 ₫</strong><small>Tổng khoản chi trong tháng</small></article>
+            <article class="summary-card"><div class="summary-top"><span>NGÂN SÁCH CÒN</span><span class="summary-symbol gold">◷</span></div><strong id="remainingValue">Chưa đặt</strong><small id="remainingNote">Thiết lập giới hạn theo nhóm</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="main-column">
+              <section class="card chart-card" aria-labelledby="chartTitle">
+                <div class="card-heading"><div><h2 id="chartTitle">Thu và chi theo tháng</h2><p>So sánh 6 tháng gần nhất</p></div><div class="legend"><span><i class="legend-income"></i>Thu</span><span><i class="legend-expense"></i>Chi</span></div></div>
+                <div class="chart-wrap"><div class="chart-gridlines" aria-hidden="true"><i></i><i></i><i></i></div><div class="chart-columns" id="chartColumns" aria-label="Biểu đồ thu chi 6 tháng"></div><div class="chart-empty" id="chartEmpty" hidden>Ghi giao dịch để xem xu hướng thu–chi.</div></div>
+              </section>
+
+              <section class="card transactions-card" aria-labelledby="recentTitle">
+                <div class="card-heading"><div><h2 id="recentTitle">Giao dịch gần đây</h2><p>Khoản thu và chi trong tháng đã chọn</p></div><button class="text-button" data-go-view="transactions">Tất cả giao dịch <span>→</span></button></div>
+                <div class="transaction-list" id="recentTransactions"></div>
+                <div class="empty-block" id="recentEmpty" hidden><div class="empty-mark">＋</div><strong>Chưa có giao dịch</strong><p>Thêm khoản thu hoặc chi đầu tiên để bắt đầu theo dõi.</p><button class="button-secondary" id="emptyAddTransaction">Thêm giao dịch đầu tiên</button></div>
+              </section>
+            </div>
+
+            <aside class="side-column">
+              <section class="card reminder-card" aria-labelledby="reminderTitle">
+                <div class="card-heading"><div><div class="eyebrow">NHẮC THU TIỀN</div><h2 id="reminderTitle">Học sinh cần thu</h2></div><button class="tiny-arrow" data-go-view="students" aria-label="Mở danh sách học sinh">→</button></div>
+                <div class="insight-list" id="reminderPreview"></div>
+              </section>
+              <section class="card insights-card" aria-labelledby="insightsTitle">
+                <div class="card-heading"><div><div class="eyebrow">GỢI Ý THEO DỮ LIỆU</div><h2 id="insightsTitle">Điểm cần chú ý</h2></div><button class="tiny-arrow" data-go-view="insights" aria-label="Xem phân tích">→</button></div>
+                <p class="soft-note">Phân tích tự động từ giao dịch bạn nhập; chỉ mang tính tham khảo.</p>
+                <div class="insight-list" id="insightPreview"></div>
+              </section>
+              <section class="card budget-card" aria-labelledby="budgetTitle">
+                <div class="card-heading"><div><h2 id="budgetTitle">Ngân sách theo nhóm</h2><p>Giới hạn chi tiêu hàng tháng</p></div><button class="tiny-arrow" data-go-view="budgets" aria-label="Quản lý ngân sách">→</button></div>
+                <div class="budget-list" id="budgetPreview"></div>
+                <div class="empty-inline" id="budgetEmpty" hidden><p>Chưa có ngân sách được thiết lập.</p><button class="text-button" data-go-view="budgets">Thiết lập ngân sách →</button></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-transactions" aria-labelledby="transactionsTitle">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">SỔ GIAO DỊCH</p><h1 id="transactionsTitle">Thu và chi</h1><p class="page-subtitle">Tìm kiếm, rà soát và chỉnh sửa các giao dịch đã ghi.</p></div><div class="heading-actions"><button class="button-secondary" id="exportCsvButton">Xuất CSV</button><button class="button-secondary" id="backupButton">Sao lưu JSON</button><button class="button-secondary" id="importButton">Khôi phục</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+          <div class="card table-card"><div class="list-toolbar"><div class="month-switcher small-switcher"><button class="month-arrow" data-month-step="-1" aria-label="Tháng trước">‹</button><strong id="transactionMonthLabel">Tháng này</strong><button class="month-arrow" data-month-step="1" aria-label="Tháng sau">›</button></div><span class="result-count" id="transactionCount">0 giao dịch</span></div><div class="transaction-list full-list" id="allTransactions"></div><div class="empty-block" id="allTransactionsEmpty" hidden><strong>Không tìm thấy giao dịch</strong><p>Thử đổi tháng, từ khóa hoặc thêm giao dịch mới.</p></div></div>
+        </section>
+
+        <section class="view" id="view-students" aria-labelledby="studentsTitle">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">THU HỌC PHÍ</p><h1 id="studentsTitle">Học sinh</h1><p class="page-subtitle">Điểm danh từng buổi. Đủ số buổi của kỳ thì app nhắc bạn thu tiền.</p></div><div class="heading-actions"><button class="button-secondary" id="notifyButton">Bật thông báo</button><button class="button-primary" id="newStudentButton">+ Thêm học sinh</button></div></div>
+          <div class="summary-grid">
+            <article class="summary-card"><div class="summary-top"><span>ĐẾN KỲ THU</span></div><strong id="stDue">0 ₫</strong><small id="stDueNote">Chưa có học sinh đủ buổi</small></article>
+            <article class="summary-card"><div class="summary-top"><span>SẮP ĐẾN KỲ</span></div><strong id="stSoon">0</strong><small>Học sinh còn 1 buổi nữa là đủ kỳ</small></article>
+            <article class="summary-card"><div class="summary-top"><span>ĐÃ THU THÁNG NÀY</span></div><strong id="stMonth">0 ₫</strong><small id="stCount">0 học sinh</small></article>
+          </div>
+          <div class="card table-card"><div class="transaction-list full-list" id="studentList"></div><div class="empty-block" id="studentEmpty" hidden><div class="empty-mark">＋</div><strong>Chưa có học sinh</strong><p>Thêm học sinh, học phí mỗi kỳ và số buổi mỗi kỳ (mặc định 8).</p><button class="button-secondary" id="emptyAddStudent">Thêm học sinh đầu tiên</button></div></div>
+          <p class="soft-note" id="notifyNote">Thông báo chỉ hiện khi bạn mở ứng dụng. “Đã thu” sẽ ghi khoản học phí vào sổ và bắt đầu kỳ mới; đóng trước nhiều kỳ thì bấm “Đã thu” nhiều lần.</p>
+        </section>
+
+        <section class="view" id="view-budgets" aria-labelledby="budgetsTitle">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">KẾ HOẠCH CHI TIÊU</p><h1 id="budgetsTitle">Ngân sách</h1><p class="page-subtitle">Đặt giới hạn theo nhóm; Sổ Chi sẽ nhắc khi gần chạm ngưỡng.</p></div><div class="month-switcher small-switcher"><button class="month-arrow" data-month-step="-1" aria-label="Tháng trước">‹</button><strong id="budgetMonthLabel">Tháng này</strong><button class="month-arrow" data-month-step="1" aria-label="Tháng sau">›</button></div></div>
+          <div class="budget-page-grid"><section class="card budget-editor"><div class="card-heading"><div><h2>Giới hạn theo danh mục</h2><p>Bỏ trống hoặc nhập 0 nếu không muốn đặt giới hạn.</p></div></div><form id="budgetForm"><div id="budgetEditorRows"></div><div class="budget-form-footer"><span>Ngân sách do bạn nhập được lưu trên thiết bị này.</span><button class="button-primary" type="submit">Lưu ngân sách</button></div></form></section><aside class="card budget-help"><div class="help-icon">i</div><h2>Cách cảnh báo hoạt động</h2><p>Ứng dụng đánh dấu nhóm khi đã dùng từ 80% ngân sách và cảnh báo vượt mức khi tổng chi cao hơn giới hạn.</p><p>Đây là công cụ theo dõi, không phải tư vấn tài chính. Bạn có thể đổi ngân sách bất cứ lúc nào.</p><button class="button-secondary" data-go-view="insights">Xem phân tích chi tiêu</button></aside></div>
+        </section>
+
+        <section class="view" id="view-insights" aria-labelledby="analysisTitle">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">PHÂN TÍCH CÁ NHÂN</p><h1 id="analysisTitle">Xu hướng và gợi ý</h1><p class="page-subtitle">Nhận xét được tạo bằng quy tắc cục bộ từ dữ liệu bạn ghi.</p></div><div class="month-switcher small-switcher"><button class="month-arrow" data-month-step="-1" aria-label="Tháng trước">‹</button><strong id="insightMonthLabel">Tháng này</strong><button class="month-arrow" data-month-step="1" aria-label="Tháng sau">›</button></div></div>
+          <div class="analysis-grid"><section class="card analysis-summary"><div class="card-heading"><div><h2>Tổng quan tháng</h2><p>Thu, chi và chênh lệch theo tháng đã chọn.</p></div></div><div class="analysis-numbers"><div><span>Thu nhập</span><strong id="analysisIncome">0 ₫</strong></div><div><span>Chi tiêu</span><strong id="analysisExpense">0 ₫</strong></div><div><span>Dòng tiền ròng</span><strong id="analysisNet">0 ₫</strong></div></div></section><section class="card analysis-insights"><div class="card-heading"><div><h2>Gợi ý chi tiêu</h2><p>Ngưỡng cảnh báo: 80% ngân sách · so sánh tháng: ±25%</p></div></div><div class="insight-list" id="insightFull"></div></section></div>
+        </section>
+      </div>
+      <nav class="mobile-nav" aria-label="Điều hướng di động"><button class="mobile-nav-item active" data-view="overview" data-title="Tổng quan"><span>⌂</span>Tổng quan</button><button class="mobile-nav-item" data-view="transactions" data-title="Giao dịch"><span>⇄</span>Giao dịch</button><button class="mobile-nav-item" data-view="students" data-title="Học sinh"><span>☺</span>Học sinh</button><button class="mobile-nav-item" data-view="budgets" data-title="Ngân sách"><span>▤</span>Ngân sách</button><button class="mobile-nav-item" data-view="insights" data-title="Phân tích"><span>⌁</span>Phân tích</button></nav>
+    </main>
+  </div>
+
+  <dialog class="modal" id="transactionDialog" aria-labelledby="transactionDialogTitle">
+    <form id="transactionForm" class="modal-form">
+      <div class="modal-head"><div><p class="eyebrow">GHI CHÉP CÁ NHÂN</p><h2 id="transactionDialogTitle">Thêm giao dịch</h2></div><button type="button" class="modal-close" id="closeTransaction" aria-label="Đóng">×</button></div>
+      <label class="field-label">Loại giao dịch<select class="input-control" id="transactionType"><option value="expense">Khoản chi</option><option value="income">Khoản thu</option></select></label>
+      <label class="field-label">Số tiền (VND)<input class="input-control amount-input" id="transactionAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ví dụ: 120000" required></label>
+      <div class="form-two"><label class="field-label">Danh mục<select class="input-control" id="transactionCategory" required></select></label><label class="field-label">Ngày<input class="input-control" id="transactionDate" type="date" required></label></div>
+      <label class="field-label">Ghi chú<input class="input-control" id="transactionNote" type="text" maxlength="100" placeholder="Mô tả ngắn (không bắt buộc)"></label>
+      <div class="modal-actions"><button type="button" class="button-secondary" id="cancelTransaction">Hủy</button><button type="submit" class="button-primary">Lưu giao dịch</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="studentDialog" aria-labelledby="studentDialogTitle">
+    <form id="studentForm" class="modal-form">
+      <div class="modal-head"><div><p class="eyebrow">THU HỌC PHÍ</p><h2 id="studentDialogTitle">Thêm học sinh</h2></div><button type="button" class="modal-close" id="closeStudent" aria-label="Đóng">×</button></div>
+      <label class="field-label">Tên học sinh<input class="input-control" id="studentName" type="text" maxlength="60" required placeholder="Ví dụ: Thảo"></label>
+      <label class="field-label">Nhóm / môn học<input class="input-control" id="studentGroup" type="text" maxlength="40" list="groupList" placeholder="Ví dụ: Nhóm Hóa 10"><datalist id="groupList"></datalist></label>
+      <div class="form-two"><label class="field-label">Học phí mỗi kỳ (VND)<input class="input-control" id="studentFee" type="number" min="1" step="1" inputmode="numeric" required placeholder="800000"></label><label class="field-label">Số buổi mỗi kỳ<input class="input-control" id="studentSize" type="number" min="1" max="60" step="1" inputmode="numeric" required value="8"></label></div>
+      <label class="field-label">Đã học nhưng chưa thu (buổi)<input class="input-control" id="studentBase" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+      <label class="field-label">Ghi chú<input class="input-control" id="studentNote" type="text" maxlength="100" placeholder="Không bắt buộc"></label>
+      <button type="button" class="button-secondary" id="undoPaymentButton" hidden>Hoàn tác lần thu gần nhất</button>
+      <div class="modal-actions"><button type="button" class="button-secondary" id="cancelStudent">Hủy</button><button type="submit" class="button-primary">Lưu học sinh</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal install-help-modal" id="installHelpDialog">
+    <div class="modal-form"><div class="modal-head"><div><p class="eyebrow">CÀI ỨNG DỤNG</p><h2>Đưa Sổ Chi lên thiết bị</h2></div><button type="button" class="modal-close" id="closeInstallHelp" aria-label="Đóng">×</button></div><p class="install-step"><strong>iPhone:</strong> mở trang bằng Safari, nhấn nút Chia sẻ, chọn <em>Thêm vào Màn hình chính</em>.</p><p class="install-step"><strong>Mac:</strong> mở trang bằng Safari rồi chọn <em>Tệp → Thêm vào Dock</em>, hoặc dùng mục cài đặt ứng dụng trong trình duyệt.</p><p class="soft-note">Cần mở qua địa chỉ HTTPS để cài đặt và dùng ngoại tuyến. File tải về không thể tự đăng ký service worker khi mở trực tiếp.</p><button type="button" class="button-primary full-width" id="doneInstallHelp">Đã hiểu</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.FinanceCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function numericAmount(value) {
+    const amount = Number(value);
+    return Number.isFinite(amount) && amount > 0 ? amount : 0;
+  }
+
+  function inMonth(transaction, month) {
+    return typeof transaction.date === 'string' && transaction.date.slice(0, 7) === month;
+  }
+
+  function summarizeMonth(transactions, month) {
+    let income = 0;
+    let expense = 0;
+    let count = 0;
+    for (const transaction of transactions || []) {
+      if (!inMonth(transaction, month)) continue;
+      const amount = numericAmount(transaction.amount);
+      if (!amount) continue;
+      if (transaction.type === 'income') income += amount;
+      else if (transaction.type === 'expense') expense += amount;
+      else continue;
+      count += 1;
+    }
+    return { income, expense, net: income - expense, count };
+  }
+
+  function categoryTotals(transactions, month) {
+    const totals = {};
+    for (const transaction of transactions || []) {
+      if (transaction.type !== 'expense' || !inMonth(transaction, month)) continue;
+      const amount = numericAmount(transaction.amount);
+      if (!amount) continue;
+      const category = transaction.category || 'Khác';
+      totals[category] = (totals[category] || 0) + amount;
+    }
+    return totals;
+  }
+
+  function budgetStatus(spentValue, limitValue) {
+    const spent = numericAmount(spentValue);
+    const limit = numericAmount(limitValue);
+    if (!limit) return { spent, limit: 0, percent: 0, remaining: 0, state: 'unset' };
+    const percent = Math.round(spent / limit * 100);
+    const state = spent >= limit ? 'over' : percent >= 80 ? 'warning' : 'ok';
+    return {
+      spent,
+      limit,
+      percent,
+      remaining: Math.max(limit - spent, 0),
+      state,
+    };
+  }
+
+  function previousMonth(month) {
+    const [year, monthNumber] = String(month).split('-').map(Number);
+    if (!Number.isInteger(year) || !Number.isInteger(monthNumber) || monthNumber < 1 || monthNumber > 12) return '';
+    const prev = monthNumber === 1 ? { year: year - 1, month: 12 } : { year, month: monthNumber - 1 };
+    return `${prev.year}-${String(prev.month).padStart(2, '0')}`;
+  }
+
+  function buildInsights(transactions, budgets, month) {
+    const rows = transactions || [];
+    const limits = budgets || {};
+    const current = summarizeMonth(rows, month);
+    if (current.count === 0) {
+      return [{
+        type: 'start',
+        title: 'Bắt đầu ghi chép',
+        text: 'Thêm giao dịch đầu tiên để xem tổng quan và gợi ý chi tiêu.',
+      }];
+    }
+    if (current.expense === 0 && current.income > 0) {
+      return [{
+        type: 'income_only',
+        title: 'Chưa ghi nhận khoản chi tháng này',
+        text: 'Khi có giao dịch chi, ứng dụng sẽ bắt đầu so sánh xu hướng và ngân sách.',
+      }];
+    }
+
+    const insights = [];
+    const totals = categoryTotals(rows, month);
+    const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+    if (ranked.length) {
+      const [category, amount] = ranked[0];
+      insights.push({
+        type: 'top_category',
+        category,
+        amount,
+        title: `Chi nhiều nhất: ${category}`,
+        text: 'Đây là nhóm có tổng chi cao nhất trong tháng hiện tại.',
+      });
+    }
+
+    for (const [category, limitValue] of Object.entries(limits)) {
+      const limit = numericAmount(limitValue);
+      if (!limit) continue;
+      const status = budgetStatus(totals[category] || 0, limit);
+      if (status.state === 'over') {
+        insights.push({
+          type: 'budget_over', category, amount: status.spent, limit,
+          title: `Đã vượt ngân sách: ${category}`,
+          text: `Chi tiêu đang cao hơn ngân sách ${status.spent - limit} đồng.`,
+        });
+      } else if (status.state === 'warning') {
+        insights.push({
+          type: 'budget_warning', category, amount: status.spent, limit,
+          title: `Sắp chạm ngân sách: ${category}`,
+          text: `Đã sử dụng ${status.percent}% ngân sách của nhóm này.`,
+        });
+      }
+    }
+
+    const prior = summarizeMonth(rows, previousMonth(month));
+    if (prior.expense > 0 && current.expense >= prior.expense * 1.25) {
+      insights.push({
+        type: 'trend_up', amount: current.expense, previous: prior.expense,
+        title: 'Chi tiêu tăng so với tháng trước',
+        text: 'Tổng chi tháng này cao hơn ít nhất 25% so với tháng trước.',
+      });
+    } else if (prior.expense > 0 && current.expense <= prior.expense * 0.75) {
+      insights.push({
+        type: 'trend_down', amount: current.expense, previous: prior.expense,
+        title: 'Chi tiêu đang thấp hơn tháng trước',
+        text: 'Tổng chi tháng này thấp hơn ít nhất 25% so với tháng trước.',
+      });
+    }
+
+    if (!insights.length) {
+      insights.push({
+        type: 'steady',
+        title: 'Đang theo dõi tốt',
+        text: 'Chưa có cảnh báo ngân sách đáng chú ý. Tiếp tục ghi chép để theo dõi xu hướng.',
+      });
+    }
+    return insights.slice(0, 5);
+  }
+
+  // ---- Thu học phí theo buổi (mỗi kỳ = size buổi, mặc định 8) ----
+  // student: { id, name, group, fee (mỗi kỳ), size, base (buổi đã học chưa thu lúc bắt đầu dùng app), dates: [], payments: [{date, amount, sessions}] }
+  function studentProgress(student) {
+    const size = Math.max(1, parseInt(student.size, 10) || 8);
+    const attended = Math.max(0, Number(student.base) || 0) + (student.dates || []).length;
+    const paid = (student.payments || []).reduce((sum, p) => sum + (Number(p.sessions) || 0), 0);
+    const unpaid = attended - paid;
+    const dueCycles = Math.max(0, Math.floor(unpaid / size));
+    const state = unpaid >= size ? 'due' : unpaid === size - 1 && size > 1 ? 'soon' : unpaid < 0 ? 'prepaid' : 'ok';
+    return { size, attended, paid, unpaid, dueCycles, dueAmount: dueCycles * numericAmount(student.fee), state };
+  }
+
+  function collectionSummary(students, month) {
+    const result = { dueCount: 0, dueAmount: 0, soonCount: 0, collected: 0 };
+    for (const student of students || []) {
+      const p = studentProgress(student);
+      if (p.state === 'due') { result.dueCount += 1; result.dueAmount += p.dueAmount; }
+      else if (p.state === 'soon') result.soonCount += 1;
+      for (const payment of student.payments || []) {
+        if (typeof payment.date === 'string' && payment.date.slice(0, 7) === month) result.collected += numericAmount(payment.amount);
+      }
+    }
+    return result;
+  }
+
+  // Học sinh cần chú ý: đủ buổi (cần thu) trước, rồi đến sắp đủ buổi.
+  function upcomingReminders(students) {
+    return (students || [])
+      .map(student => ({ student, ...studentProgress(student) }))
+      .filter(item => item.state === 'due' || item.state === 'soon')
+      .sort((a, b) => (a.state === b.state ? 0 : a.state === 'due' ? -1 : 1) || String(a.student.name).localeCompare(String(b.student.name)));
+  }
+
+  return { summarizeMonth, categoryTotals, budgetStatus, buildInsights, studentProgress, collectionSummary, upcomingReminders };
+});
+
+</script>
+  <script>
+(() => {
+  'use strict';
+
+  const Core = window.FinanceCore;
+  if (!Core) {
+    console.error('FinanceCore failed to load.');
+    return;
+  }
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const STORAGE = { transactions: 'sochi.transactions.v1', budgets: 'sochi.budgets.v1', students: 'sochi.students.v2', notified: 'sochi.notified.v1' };
+  const EXPENSE_CATEGORIES = ['Ăn uống', 'Nhà ở', 'Đi lại', 'Mua sắm', 'Học tập', 'Y tế', 'Giải trí', 'Khác'];
+  const INCOME_CATEGORIES = ['Học phí', 'Lương', 'Thưởng', 'Bán hàng', 'Đầu tư', 'Khác'];
+  const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
+  const money = value => currency.format(Math.round(Number(value) || 0));
+  const localDate = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const getMonth = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+  const currentDay = localDate();
+
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch { return fallback; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch { showToast('Không thể lưu dữ liệu trên thiết bị này. Hãy xuất bản sao lưu.'); return false; }
+  }
+  let transactions = readStore(STORAGE.transactions, []);
+  let budgets = readStore(STORAGE.budgets, {});
+  if (!Array.isArray(transactions)) transactions = [];
+  if (!budgets || typeof budgets !== 'object' || Array.isArray(budgets)) budgets = {};
+  let students = readStore(STORAGE.students, []);
+  if (!Array.isArray(students)) students = [];
+  students = students.filter(isValidStudent).map(normalizeStudent);
+  let editingStudentId = null;
+  let selectedMonth = getMonth(new Date());
+  let searchTerm = '';
+  let editingId = null;
+  let toastTimer = null;
+  let deferredInstallPrompt = null;
+
+  function showToast(message) {
+    const toast = $('#toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  function monthDate(month) {
+    const [year, number] = month.split('-').map(Number);
+    return new Date(year, number - 1, 1, 12);
+  }
+  function monthText(month) {
+    return new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric' }).format(monthDate(month));
+  }
+  function dateText(value) {
+    if (!value) return '';
+    const parts = value.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(n => !n)) return value;
+    return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: 'short' }).format(new Date(parts[0], parts[1] - 1, parts[2], 12));
+  }
+  function updateMonthLabels() {
+    const label = monthText(selectedMonth);
+    ['#monthLabel', '#studentMonthLabel', '#transactionMonthLabel', '#budgetMonthLabel', '#insightMonthLabel'].forEach(selector => { const el = $(selector); if (el) el.textContent = label; });
+  }
+  function shiftMonth(delta) {
+    const date = monthDate(selectedMonth);
+    date.setMonth(date.getMonth() + delta);
+    selectedMonth = getMonth(date);
+    updateMonthLabels();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const summary = Core.summarizeMonth(transactions, selectedMonth);
+    const totalBudget = Object.values(budgets).reduce((sum, value) => sum + Math.max(0, Number(value) || 0), 0);
+    $('#netValue').textContent = money(summary.net);
+    $('#incomeValue').textContent = money(summary.income);
+    $('#expenseValue').textContent = money(summary.expense);
+    const netCard = $('.net-card');
+    netCard.classList.toggle('negative', summary.net < 0);
+    if (totalBudget > 0) {
+      const remaining = totalBudget - summary.expense;
+      $('#remainingValue').textContent = money(remaining);
+      $('#remainingNote').textContent = remaining < 0 ? 'Đã chi vượt tổng ngân sách đã đặt' : 'So với tổng ngân sách các nhóm';
+    } else {
+      $('#remainingValue').textContent = 'Chưa đặt';
+      $('#remainingNote').textContent = 'Thiết lập giới hạn theo nhóm';
+    }
+    $('#analysisIncome').textContent = money(summary.income);
+    $('#analysisExpense').textContent = money(summary.expense);
+    $('#analysisNet').textContent = money(summary.net);
+  }
+
+  function lastMonths(endMonth, count) {
+    const [year, month] = endMonth.split('-').map(Number);
+    const months = [];
+    for (let offset = count - 1; offset >= 0; offset -= 1) {
+      const date = new Date(year, month - 1 - offset, 1, 12);
+      months.push(getMonth(date));
+    }
+    return months;
+  }
+  function renderChart() {
+    const months = lastMonths(selectedMonth, 6);
+    const summaries = months.map(month => ({ month, ...Core.summarizeMonth(transactions, month) }));
+    const max = Math.max(1, ...summaries.flatMap(item => [item.income, item.expense]));
+    const hasData = summaries.some(item => item.income || item.expense);
+    const columns = $('#chartColumns');
+    columns.replaceChildren();
+    columns.hidden = !hasData;
+    summaries.forEach(item => {
+      const col = document.createElement('div');
+      col.className = `chart-month${item.month === selectedMonth ? ' active' : ''}`;
+      const bars = document.createElement('div'); bars.className = 'chart-bars';
+      [['income', item.income], ['expense', item.expense]].forEach(([kind, value]) => {
+        const bar = document.createElement('div');
+        bar.className = `chart-bar ${kind}`;
+        bar.style.height = `${value ? Math.max(4, Math.round(value / max * 132)) : 2}px`;
+        bar.title = `${kind === 'income' ? 'Thu' : 'Chi'} ${money(value)}`;
+        bars.append(bar);
+      });
+      const date = monthDate(item.month);
+      const label = new Intl.DateTimeFormat('vi-VN', { month: 'short' }).format(date).replace('.', '');
+      const monthName = document.createElement('span'); monthName.className = 'month-name'; monthName.textContent = label;
+      col.append(bars, monthName); columns.append(col);
+    });
+    $('#chartEmpty').hidden = hasData;
+  }
+
+  function makeTransactionRow(transaction) {
+    const row = document.createElement('article');
+    row.className = 'transaction-row';
+    const mark = document.createElement('div'); mark.className = `tx-mark ${transaction.type}`;
+    mark.textContent = (transaction.category || 'K').trim().slice(0, 1).toLocaleUpperCase('vi');
+    const main = document.createElement('div'); main.className = 'tx-main';
+    const title = document.createElement('strong'); title.className = 'tx-title'; title.textContent = transaction.note || transaction.category || 'Giao dịch';
+    const meta = document.createElement('span'); meta.className = 'tx-meta'; meta.textContent = `${transaction.category || 'Khác'} · ${dateText(transaction.date)}`;
+    main.append(title, meta);
+    const amount = document.createElement('div'); amount.className = `tx-amount${transaction.type === 'income' ? ' income' : ''}`;
+    amount.textContent = `${transaction.type === 'income' ? '+' : '−'}${money(transaction.amount)}`;
+    const actions = document.createElement('div'); actions.className = 'tx-actions';
+    const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.txAction = 'edit'; edit.dataset.txId = transaction.id; edit.textContent = 'Sửa'; edit.setAttribute('aria-label', `Sửa giao dịch ${transaction.note || transaction.category}`);
+    const remove = document.createElement('button'); remove.type = 'button'; remove.dataset.txAction = 'delete'; remove.dataset.txId = transaction.id; remove.textContent = 'Xóa'; remove.setAttribute('aria-label', `Xóa giao dịch ${transaction.note || transaction.category}`);
+    actions.append(edit, remove);
+    row.append(mark, main, amount, actions);
+    return row;
+  }
+  function transactionMatches(transaction) {
+    const q = searchTerm.trim().toLocaleLowerCase('vi');
+    if (!q) return true;
+    return [transaction.note, transaction.category, transaction.type, transaction.amount]
+      .filter(Boolean).join(' ').toLocaleLowerCase('vi').includes(q);
+  }
+  function renderTransactionLists() {
+    const monthItems = transactions.filter(item => item.date && item.date.slice(0, 7) === selectedMonth);
+    const sorted = [...monthItems].sort((a, b) => `${b.date}|${b.createdAt || ''}`.localeCompare(`${a.date}|${a.createdAt || ''}`));
+    const recentItems = sorted.slice(0, 5);
+    const recentRoot = $('#recentTransactions'); recentRoot.replaceChildren();
+    recentItems.forEach(item => recentRoot.append(makeTransactionRow(item)));
+    $('#recentEmpty').hidden = recentItems.length > 0;
+
+    const filtered = sorted.filter(transactionMatches);
+    const fullRoot = $('#allTransactions'); fullRoot.replaceChildren();
+    filtered.forEach(item => fullRoot.append(makeTransactionRow(item)));
+    $('#transactionCount').textContent = `${filtered.length} giao dịch`;
+    $('#allTransactionsEmpty').hidden = filtered.length > 0;
+  }
+
+  function renderBudgetOverview() {
+    const totals = Core.categoryTotals(transactions, selectedMonth);
+    const configured = Object.entries(budgets)
+      .filter(([, limit]) => Number(limit) > 0)
+      .sort((a, b) => (totals[b[0]] || 0) / Number(b[1]) - (totals[a[0]] || 0) / Number(a[1]));
+    const root = $('#budgetPreview'); root.replaceChildren();
+    $('#budgetEmpty').hidden = configured.length > 0;
+    configured.slice(0, 5).forEach(([category, limit]) => {
+      const spent = totals[category] || 0;
+      const status = Core.budgetStatus(spent, limit);
+      const row = document.createElement('div'); row.className = 'budget-row';
+      const head = document.createElement('div'); head.className = 'budget-head';
+      const name = document.createElement('strong'); name.textContent = category;
+      const values = document.createElement('span'); values.textContent = `${money(spent)} / ${money(limit)}`;
+      head.append(name, values);
+      const track = document.createElement('div'); track.className = 'progress-track';
+      const fill = document.createElement('div'); fill.className = `progress-fill${status.state === 'warning' ? ' warning' : status.state === 'over' ? ' over' : ''}`;
+      fill.style.width = `${Math.min(100, status.percent)}%`; track.append(fill);
+      row.append(head, track); root.append(row);
+    });
+  }
+
+  function makeInsight(item) {
+    const row = document.createElement('article');
+    const severity = item.type === 'budget_over' ? ' alert' : (item.type === 'budget_warning' || item.type === 'trend_up') ? ' warning' : '';
+    row.className = `insight-item${severity}`;
+    const symbol = document.createElement('span'); symbol.className = 'insight-symbol';
+    symbol.textContent = item.type === 'budget_over' ? '!' : item.type === 'trend_up' ? '↑' : item.type === 'trend_down' ? '↓' : item.type === 'top_category' ? '↗' : item.type === 'start' ? '+' : 'i';
+    const copy = document.createElement('div');
+    const title = document.createElement('strong'); title.textContent = item.title;
+    const text = document.createElement('p'); text.textContent = item.text;
+    if (item.type === 'top_category' && item.amount) text.textContent += ` Tổng chi: ${money(item.amount)}.`;
+    copy.append(title, text); row.append(symbol, copy); return row;
+  }
+  function renderInsights() {
+    const insights = Core.buildInsights(transactions, budgets, selectedMonth);
+    ['#insightPreview', '#insightFull'].forEach(selector => {
+      const root = $(selector); root.replaceChildren();
+      insights.forEach(item => root.append(makeInsight(item)));
+    });
+  }
+
+  function renderBudgetEditor() {
+    const root = $('#budgetEditorRows'); root.replaceChildren();
+    EXPENSE_CATEGORIES.forEach((category, index) => {
+      const row = document.createElement('div'); row.className = 'budget-edit-row';
+      const id = `budget-category-${index}`;
+      const label = document.createElement('label'); label.textContent = category; label.htmlFor = id;
+      const wrap = document.createElement('div'); wrap.className = 'budget-input-wrap';
+      const input = document.createElement('input'); input.id = id; input.type = 'number'; input.min = '0'; input.step = '10000'; input.inputMode = 'numeric'; input.placeholder = 'Chưa đặt'; input.dataset.budgetCategory = category; input.value = Number(budgets[category]) > 0 ? String(budgets[category]) : '';
+      const unit = document.createElement('span'); unit.textContent = '₫';
+      wrap.append(input, unit); row.append(label, wrap); root.append(row);
+    });
+  }
+
+  function renderAll() {
+    updateMonthLabels();
+    renderSummary();
+    renderChart();
+    renderTransactionLists();
+    renderBudgetOverview();
+    renderBudgetEditor();
+    renderInsights();
+    renderStudents();
+    renderReminders();
+  }
+
+  function setView(name, title) {
+    $$('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
+    $$('.nav-item, .mobile-nav-item').forEach(button => {
+      const active = button.dataset.view === name;
+      button.classList.toggle('active', active);
+      if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+    });
+    $('#crumbTitle').textContent = title || ({ overview: 'Tổng quan', transactions: 'Giao dịch', budgets: 'Ngân sách', insights: 'Phân tích', students: 'Học sinh' }[name] || 'Sổ Chi');
+    closeSidebar();
+  }
+  function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); $('#menuToggle').setAttribute('aria-expanded', 'true'); }
+  function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); $('#menuToggle').setAttribute('aria-expanded', 'false'); }
+
+  function refreshCategoryOptions(selected) {
+    const type = $('#transactionType').value;
+    const categories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    const select = $('#transactionCategory'); select.replaceChildren();
+    categories.forEach(category => { const option = document.createElement('option'); option.value = category; option.textContent = category; select.append(option); });
+    if (selected && categories.includes(selected)) select.value = selected;
+  }
+  function openTransaction(transaction = null, forcedType = null) {
+    editingId = transaction ? transaction.id : null;
+    $('#transactionDialogTitle').textContent = transaction ? 'Chỉnh sửa giao dịch' : 'Thêm giao dịch';
+    $('#transactionType').value = transaction ? transaction.type : (forcedType || 'expense');
+    refreshCategoryOptions(transaction?.category);
+    $('#transactionAmount').value = transaction ? transaction.amount : '';
+    $('#transactionDate').value = transaction ? transaction.date : currentDay;
+    $('#transactionNote').value = transaction ? (transaction.note || '') : '';
+    $('#transactionDialog').showModal();
+    setTimeout(() => $('#transactionAmount').focus(), 50);
+  }
+  function closeTransactionDialog() { $('#transactionDialog').close(); editingId = null; }
+  function makeId() { return globalThis.crypto?.randomUUID ? crypto.randomUUID() : `tx-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+
+  // ---- Thu học phí theo buổi ----
+  function isValidStudent(item) {
+    return item && typeof item.id === 'string' && typeof item.name === 'string' && item.name.trim() && Number(item.fee) > 0;
+  }
+  function normalizeStudent(item) {
+    return { ...item, group: item.group || '', size: Math.max(1, parseInt(item.size, 10) || 8), base: Math.max(0, Number(item.base) || 0),
+      dates: Array.isArray(item.dates) ? item.dates : [], payments: Array.isArray(item.payments) ? item.payments : [] };
+  }
+  const STATUS_TEXT = { due: 'Đến kỳ thu', soon: 'Sắp đến kỳ', ok: 'Đang học', prepaid: 'Đã đóng trước' };
+  function progressText(p) {
+    if (p.unpaid < 0) return `Đã đóng trước ${-p.unpaid} buổi`;
+    return `Buổi ${Math.min(p.unpaid, p.size)}/${p.size}${p.dueCycles > 1 ? ` · ${p.dueCycles} kỳ chưa thu` : ''}`;
+  }
+  function makeStudentRow(student) {
+    const p = Core.studentProgress(student);
+    const row = document.createElement('article'); row.className = 'transaction-row';
+    const mark = document.createElement('div'); mark.className = `tx-mark ${p.state === 'due' || p.state === 'soon' ? 'expense' : 'income'}`;
+    mark.textContent = student.name.trim().slice(0, 1).toLocaleUpperCase('vi');
+    const main = document.createElement('div'); main.className = 'tx-main';
+    const title = document.createElement('strong'); title.className = 'tx-title'; title.textContent = student.name;
+    const meta = document.createElement('span'); meta.className = 'tx-meta';
+    meta.textContent = `${progressText(p)} · ${money(student.fee)}/${p.size} buổi${student.note ? ` · ${student.note}` : ''}`;
+    main.append(title, meta);
+    const badge = document.createElement('span');
+    badge.className = `status-badge ${p.state === 'due' ? 'overdue' : p.state === 'soon' ? 'due_soon' : p.state === 'prepaid' ? 'paid' : ''}`;
+    badge.textContent = STATUS_TEXT[p.state];
+    const actions = document.createElement('div'); actions.className = 'tx-actions';
+    const mk = (label, action, extra = '', aria = label) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.stAction = action; b.dataset.stId = student.id;
+      b.textContent = label; if (extra) b.className = extra; b.setAttribute('aria-label', `${aria} – ${student.name}`); return b;
+    };
+    actions.append(mk('+ Buổi', 'session', p.state === 'due' ? '' : 'collect-btn undo', 'Điểm danh thêm một buổi'), mk('−', 'unsession', '', 'Bỏ buổi gần nhất'),
+      mk('Đã thu', 'pay', p.state === 'due' ? 'collect-btn' : '', 'Đã thu học phí'), mk('Sửa', 'edit'), mk('Xóa', 'delete'));
+    row.append(mark, main, badge, actions);
+    return row;
+  }
+  function renderStudents() {
+    const order = { due: 0, soon: 1, ok: 2, prepaid: 3 };
+    const sorted = [...students].sort((x, y) => (x.group || '').localeCompare(y.group || '', 'vi') ||
+      order[Core.studentProgress(x).state] - order[Core.studentProgress(y).state] || x.name.localeCompare(y.name, 'vi'));
+    const root = $('#studentList'); root.replaceChildren();
+    let lastGroup = null;
+    sorted.forEach(item => {
+      const group = item.group || '';
+      if (group !== lastGroup) {
+        const head = document.createElement('div'); head.className = 'group-head';
+        const name = document.createElement('strong'); name.textContent = group || 'Chưa xếp nhóm';
+        const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.stGroup = group; btn.textContent = '+ Điểm danh cả nhóm hôm nay';
+        head.append(name, btn); root.append(head); lastGroup = group;
+      }
+      root.append(makeStudentRow(item));
+    });
+    $('#studentEmpty').hidden = students.length > 0;
+    const sum = Core.collectionSummary(students, currentDay.slice(0, 7));
+    $('#stDue').textContent = money(sum.dueAmount);
+    $('#stDueNote').textContent = sum.dueCount ? `${sum.dueCount} học sinh đã đủ buổi` : 'Chưa có học sinh đủ buổi';
+    $('#stSoon').textContent = String(sum.soonCount);
+    $('#stMonth').textContent = money(sum.collected);
+    $('#stCount').textContent = `${students.length} học sinh đang theo dõi`;
+    const list = $('#groupList'); list.replaceChildren();
+    [...new Set(students.map(item => item.group).filter(Boolean))].forEach(g => { const o = document.createElement('option'); o.value = g; list.append(o); });
+  }
+  function currentReminders() { return Core.upcomingReminders(students); }
+  function renderReminders() {
+    const root = $('#reminderPreview'); root.replaceChildren();
+    currentReminders().slice(0, 6).forEach(item => {
+      const row = document.createElement('article');
+      row.className = `insight-item${item.state === 'due' ? ' alert' : ' warning'}`;
+      const symbol = document.createElement('span'); symbol.className = 'insight-symbol'; symbol.textContent = item.state === 'due' ? '!' : '◷';
+      const copy = document.createElement('div');
+      const title = document.createElement('strong'); title.textContent = item.student.name + (item.student.group ? ` · ${item.student.group}` : '');
+      const text = document.createElement('p');
+      text.textContent = item.state === 'due' ? `Đủ ${item.size} buổi, cần thu ${money(item.dueAmount)}.` : 'Còn 1 buổi nữa là đến kỳ thu.';
+      copy.append(title, text); row.append(symbol, copy); root.append(row);
+    });
+  }
+  function openStudent(student = null) {
+    editingStudentId = student ? student.id : null;
+    $('#studentDialogTitle').textContent = student ? 'Chỉnh sửa học sinh' : 'Thêm học sinh';
+    $('#studentName').value = student ? student.name : '';
+    $('#studentGroup').value = student ? (student.group || '') : '';
+    $('#studentFee').value = student ? student.fee : '';
+    $('#studentSize').value = student ? student.size : 8;
+    $('#studentBase').value = student ? (student.base || 0) : 0;
+    $('#studentNote').value = student ? (student.note || '') : '';
+    $('#undoPaymentButton').hidden = !(student && student.payments && student.payments.length);
+    $('#studentDialog').showModal();
+    setTimeout(() => $('#studentName').focus(), 50);
+  }
+  function closeStudentDialog() { $('#studentDialog').close(); editingStudentId = null; }
+  function saveAll() { writeStore(STORAGE.students, students); writeStore(STORAGE.transactions, transactions); }
+  function addSession(student) {
+    if (student.dates.includes(currentDay)) return false;
+    student.dates.push(currentDay); return true;
+  }
+  function markPaid(student) {
+    const p = Core.studentProgress(student);
+    const tx = { id: makeId(), type: 'income', amount: Math.round(Number(student.fee)), category: 'Học phí', date: currentDay, note: `Học phí ${student.name} – ${p.size} buổi`, createdAt: new Date().toISOString() };
+    transactions.unshift(tx);
+    student.payments.push({ date: currentDay, amount: tx.amount, sessions: p.size, txId: tx.id });
+    saveAll(); renderAll(); showToast(`Đã thu học phí của ${student.name}.`);
+  }
+  function undoPayment(student) {
+    const last = student.payments.pop();
+    if (!last) return;
+    if (last.txId) transactions = transactions.filter(item => item.id !== last.txId);
+    saveAll(); renderAll(); showToast('Đã hoàn tác lần thu; khoản thu được gỡ khỏi sổ.');
+  }
+  async function notifyDue(manual) {
+    if (!('Notification' in window)) { if (manual) showToast('Trình duyệt này chưa hỗ trợ thông báo.'); return; }
+    if (manual && Notification.permission === 'default') await Notification.requestPermission();
+    if (Notification.permission !== 'granted') { if (manual) showToast('Thông báo chưa được cho phép trong cài đặt trình duyệt.'); return; }
+    const due = currentReminders().filter(item => item.state === 'due');
+    if (!due.length) { if (manual) showToast('Hiện chưa có học sinh nào đến kỳ thu.'); return; }
+    if (!manual && readStore(STORAGE.notified, '') === currentDay) return;
+    const names = due.slice(0, 3).map(item => item.student.name).join(', ');
+    const body = `${due.length} học sinh đến kỳ thu: ${names}${due.length > 3 ? '…' : ''}`;
+    try {
+      const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      if (reg) await reg.showNotification('Sổ Chi – Nhắc thu học phí', { body, tag: 'sochi-due' });
+      else new Notification('Sổ Chi – Nhắc thu học phí', { body });
+      writeStore(STORAGE.notified, currentDay);
+    } catch { if (manual) showToast('Không hiện được thông báo trên thiết bị này.'); }
+  }
+
+  function downloadFile(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = filename; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function csvEscape(value) { return `"${String(value ?? '').replaceAll('"', '""')}"`; }
+  function exportCSV() {
+    const rows = [['Ngày', 'Loại', 'Danh mục', 'Số tiền (VND)', 'Ghi chú'], ...transactions.map(item => [item.date, item.type === 'income' ? 'Thu' : 'Chi', item.category, Math.round(Number(item.amount) || 0), item.note || ''])];
+    const csv = '\uFEFF' + rows.map(row => row.map(csvEscape).join(',')).join('\r\n');
+    downloadFile(`so-chi-giao-dich-${currentDay}.csv`, csv, 'text/csv;charset=utf-8');
+    showToast('Đã tải tệp CSV giao dịch.');
+  }
+  function backupJSON() {
+    const data = { app: 'SoChi', version: 3, exportedAt: new Date().toISOString(), transactions, budgets, students };
+    downloadFile(`so-chi-sao-luu-${currentDay}.json`, JSON.stringify(data, null, 2), 'application/json');
+    showToast('Đã tải bản sao lưu JSON.');
+  }
+  function isValidTransaction(item) {
+    return item && (item.type === 'income' || item.type === 'expense') && Number(item.amount) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.category === 'string';
+  }
+
+  // Navigation and month controls
+  $$('.nav-item, .mobile-nav-item').forEach(button => button.addEventListener('click', () => setView(button.dataset.view, button.dataset.title)));
+  $$('[data-go-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.goView)));
+  $('#menuToggle').addEventListener('click', () => $('#sidebar').classList.contains('open') ? closeSidebar() : openSidebar());
+  $('#scrim').addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
+  $('#prevMonth').addEventListener('click', () => shiftMonth(-1));
+  $('#nextMonth').addEventListener('click', () => shiftMonth(1));
+  $$('[data-month-step]').forEach(button => button.addEventListener('click', () => shiftMonth(Number(button.dataset.monthStep))));
+  $('#searchInput').addEventListener('input', event => {
+    searchTerm = event.target.value;
+    if (searchTerm && !$('#view-transactions').classList.contains('active')) setView('transactions', 'Giao dịch');
+    renderTransactionLists();
+  });
+
+  // Add/edit/delete transactions
+  $('#newTransactionButton').addEventListener('click', () => openTransaction());
+  $('#emptyAddTransaction').addEventListener('click', () => openTransaction());
+  $('#closeTransaction').addEventListener('click', closeTransactionDialog);
+  $('#cancelTransaction').addEventListener('click', closeTransactionDialog);
+  $('#transactionType').addEventListener('change', () => refreshCategoryOptions());
+  $('#transactionForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const amount = Math.round(Number($('#transactionAmount').value));
+    const date = $('#transactionDate').value;
+    if (!Number.isFinite(amount) || amount <= 0 || !date) { showToast('Hãy kiểm tra số tiền và ngày giao dịch.'); return; }
+    const old = transactions.find(item => item.id === editingId);
+    const next = { id: editingId || makeId(), type: $('#transactionType').value, amount, category: $('#transactionCategory').value, date, note: $('#transactionNote').value.trim(), createdAt: old?.createdAt || new Date().toISOString() };
+    if (editingId) transactions = transactions.map(item => item.id === editingId ? next : item); else transactions.unshift(next);
+    writeStore(STORAGE.transactions, transactions);
+    closeTransactionDialog(); renderAll();
+    showToast(editingId ? 'Đã cập nhật giao dịch.' : 'Đã lưu giao dịch.');
+  });
+  document.addEventListener('click', event => {
+    const action = event.target.closest('[data-tx-action]');
+    if (!action) return;
+    const transaction = transactions.find(item => item.id === action.dataset.txId);
+    if (!transaction) return;
+    if (action.dataset.txAction === 'edit') openTransaction(transaction);
+    if (action.dataset.txAction === 'delete') {
+      if (!window.confirm(`Xóa giao dịch “${transaction.note || transaction.category}” khỏi sổ?`)) return;
+      transactions = transactions.filter(item => item.id !== transaction.id);
+      writeStore(STORAGE.transactions, transactions); renderAll(); showToast('Đã xóa giao dịch.');
+    }
+  });
+
+  // Monthly budgets
+  $('#budgetForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const next = {};
+    $$('[data-budget-category]').forEach(input => {
+      const amount = Math.round(Number(input.value));
+      if (Number.isFinite(amount) && amount > 0) next[input.dataset.budgetCategory] = amount;
+    });
+    budgets = next; writeStore(STORAGE.budgets, budgets); renderAll(); showToast('Đã lưu ngân sách theo danh mục.');
+  });
+
+  // Import/export and restore
+  $('#exportCsvButton').addEventListener('click', exportCSV);
+  $('#backupButton').addEventListener('click', backupJSON);
+  $('#importButton').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || !Array.isArray(data.transactions) || !data.budgets || typeof data.budgets !== 'object') throw new Error('bad shape');
+      const restored = data.transactions.filter(isValidTransaction);
+      if (restored.length !== data.transactions.length) throw new Error('invalid rows');
+      if (!window.confirm(`Khôi phục ${restored.length} giao dịch và ngân sách từ bản sao lưu? Dữ liệu hiện tại sẽ được thay thế.`)) return;
+      transactions = restored; budgets = data.budgets;
+      students = Array.isArray(data.students) ? data.students.filter(isValidStudent).map(normalizeStudent) : [];
+      writeStore(STORAGE.budgets, budgets); saveAll(); renderAll(); showToast('Đã khôi phục dữ liệu.');
+    } catch {
+      showToast('Tệp sao lưu không hợp lệ hoặc bị lỗi.');
+    } finally { event.target.value = ''; }
+  });
+
+  // Học sinh và thu học phí
+  $('#newStudentButton').addEventListener('click', () => openStudent());
+  $('#emptyAddStudent').addEventListener('click', () => openStudent());
+  $('#closeStudent').addEventListener('click', closeStudentDialog);
+  $('#cancelStudent').addEventListener('click', closeStudentDialog);
+  $('#notifyButton').addEventListener('click', () => notifyDue(true));
+  $('#undoPaymentButton').addEventListener('click', () => {
+    const student = students.find(item => item.id === editingStudentId);
+    if (student) { undoPayment(student); closeStudentDialog(); }
+  });
+  $('#studentForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = $('#studentName').value.trim();
+    const fee = Math.round(Number($('#studentFee').value));
+    const size = Math.round(Number($('#studentSize').value));
+    const base = Math.max(0, Math.round(Number($('#studentBase').value) || 0));
+    if (!name || !(fee > 0) || !(size >= 1 && size <= 60)) { showToast('Hãy kiểm tra tên, học phí và số buổi mỗi kỳ.'); return; }
+    const old = students.find(item => item.id === editingStudentId);
+    const next = { id: old ? old.id : makeId(), name, group: $('#studentGroup').value.trim(), fee, size, base, note: $('#studentNote').value.trim(), dates: old ? old.dates : [], payments: old ? old.payments : [] };
+    students = old ? students.map(item => item.id === old.id ? next : item) : [...students, next];
+    saveAll(); closeStudentDialog(); renderAll();
+    showToast(old ? 'Đã cập nhật học sinh.' : 'Đã thêm học sinh.');
+  });
+  $('#studentList').addEventListener('click', event => {
+    const groupButton = event.target.closest('[data-st-group]');
+    if (groupButton) {
+      const members = students.filter(item => (item.group || '') === groupButton.dataset.stGroup);
+      const added = members.filter(addSession).length;
+      saveAll(); renderAll();
+      showToast(added ? `Đã điểm danh ${added} học sinh hôm nay.` : 'Cả nhóm đã được điểm danh hôm nay.');
+      return;
+    }
+    const button = event.target.closest('[data-st-action]');
+    if (!button) return;
+    const student = students.find(item => item.id === button.dataset.stId);
+    if (!student) return;
+    const action = button.dataset.stAction;
+    if (action === 'session') {
+      if (addSession(student)) { saveAll(); renderAll(); showToast(`Đã điểm danh ${student.name}.`); }
+      else showToast(`${student.name} đã được điểm danh hôm nay.`);
+    } else if (action === 'unsession') {
+      if (student.dates.length) { student.dates.pop(); saveAll(); renderAll(); showToast('Đã bỏ buổi gần nhất.'); }
+      else if (student.base > 0) { student.base -= 1; saveAll(); renderAll(); showToast('Đã bỏ một buổi.'); }
+    } else if (action === 'pay') {
+      markPaid(student);
+    } else if (action === 'edit') {
+      openStudent(student);
+    } else if (action === 'delete') {
+      if (!window.confirm(`Xóa học sinh “${student.name}”? Các khoản thu đã ghi trong sổ vẫn được giữ.`)) return;
+      students = students.filter(item => item.id !== student.id);
+      saveAll(); renderAll(); showToast('Đã xóa học sinh.');
+    }
+  });
+
+  // Install help and PWA setup
+  const installButton = $('#installButton');
+  installButton.hidden = false;
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredInstallPrompt = event; });
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    } else $('#installHelpDialog').showModal();
+  });
+  $('#closeInstallHelp').addEventListener('click', () => $('#installHelpDialog').close());
+  $('#doneInstallHelp').addEventListener('click', () => $('#installHelpDialog').close());
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => showToast('Chưa bật được chế độ ngoại tuyến.'));
+  }
+
+  updateMonthLabels();
+  renderAll();
+  notifyDue(false);
+})();
+
+</script>
+</body>
+</html>
